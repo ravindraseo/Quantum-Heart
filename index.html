@@ -66,6 +66,7 @@
   ]
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0d1117;--muted:#5b6673;--red:#d92b2b;--red-dark:#a91d1d;--cream:#fff8f2;--card:#ffffff;--line:#e8e2dc;--radius:18px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -167,6 +168,49 @@ footer{padding:46px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
 .disclaimer{margin-top:28px;padding:18px;border:1px dashed #d8b7ad;background:#fff4ef;border-radius:14px;font-size:.86rem}
 @media(max-width:900px){.hero-grid,.split,.grid3,.foot-grid,.price-grid{grid-template-columns:1fr}.specs{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}.badge{right:0}}
+
+/* ===== Dark crimson theme ===== */
+:root{--ink:#f6ecec;--muted:#c9b4b4;--red:#e01732;--red-dark:#ff4a5e;--cream:#0b0607;--card:#150a0c;--line:#3a1a1d}
+body{font-family:'Manrope',system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0607;color:var(--ink)}
+h1,h2,h3.serif,.plan h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+h1{letter-spacing:-1px;line-height:1.04}
+h2{letter-spacing:-.5px;font-weight:600}
+header{background:rgba(11,6,7,.88);border-bottom:1px solid #2a1215}
+.nav-links a{color:#c9b4b4}
+.hero{background:radial-gradient(900px 480px at 82% 10%,rgba(224,23,50,.22) 0,transparent 62%),radial-gradient(700px 420px at 8% 85%,rgba(120,10,25,.28) 0,transparent 58%),#0b0607}
+.eyebrow,.badge{background:#150a0c;border-color:#3a1a1d;color:#ff6a7b}
+.badge{color:#f6ecec}
+.hero-media img{filter:drop-shadow(0 0 60px rgba(224,23,50,.45))}
+.btn{background:linear-gradient(90deg,#8d1020,#e01732);box-shadow:0 8px 26px rgba(224,23,50,.28)}
+.btn:hover{background:linear-gradient(90deg,#a8132a,#f01a38)}
+.btn-outline{background:transparent;border:1.6px solid #e01732;color:#ff6a7b;box-shadow:none}
+section[style*="background:#fff"]{background:#0f0809!important}
+.card,.spec,.faq-item,.tbl{background:#150a0c;border-color:#3a1a1d;box-shadow:none}
+.icon{background:#2a1015}
+.checklist li,.prose p{color:#e4d4d4}
+.check{background:#2a1015;color:#ff6a7b}
+.tbl th{background:#220e12;color:#ff6a7b}
+.tbl td{color:#e4d4d4}
+.faq-item summary{color:#f6ecec}
+.step h3,.card h3{color:#f6ecec}
+.midcta{background:linear-gradient(120deg,#1c0709,#4a0f17);border:1px solid #5a1a22}
+.midcta .btn,.cta .btn{background:#fff;color:#a91d1d;box-shadow:none}
+.banner img,.split img,.order-img{box-shadow:0 20px 60px rgba(224,23,50,.18)}
+a{color:#ff6a7b}
+/* ===== Popup ===== */
+.qh-pop{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+.qh-pop.show{display:flex}
+.qh-box{position:relative;width:100%;max-width:760px;display:grid;grid-template-columns:.9fr 1.1fr;background:linear-gradient(180deg,#1a0c0e,#0d0709);border:1px solid #5a1a22;border-radius:22px;overflow:hidden;box-shadow:0 30px 90px rgba(224,23,50,.3)}
+.qh-img{display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(224,23,50,.3),transparent 70%)}
+.qh-img img{max-height:260px;width:auto;border-radius:0}
+.qh-body{padding:34px 30px}
+.qh-body .tag{font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;color:#ff6a7b;font-weight:800}
+.qh-body h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;line-height:1.1;margin:10px 0 12px;color:#fff}
+.qh-body p{color:#c9b4b4;font-size:.95rem;margin-bottom:18px}
+.qh-body .btn{width:100%}
+.qh-no{display:block;margin:14px auto 0;background:none;border:0;color:#a58c8c;cursor:pointer;font-size:.85rem;text-decoration:underline}
+.qh-x{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer;line-height:1}
+@media(max-width:640px){.qh-box{grid-template-columns:1fr}.qh-img{padding:16px}.qh-img img{max-height:160px}.qh-body{padding:22px}}
 </style>
 </head>
 <body>
@@ -355,5 +399,34 @@ footer{padding:46px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 
 
+<div class="qh-pop" id="qhPop" role="dialog" aria-modal="true" aria-label="Quantum Heart offer">
+  <div class="qh-box">
+    <button class="qh-x" id="qhX" aria-label="Close">&times;</button>
+    <div class="qh-img"><a href="https://0dea9ofjrlmoq1-e10sovfxj0e.hop.clickbank.net" target="_blank" rel="sponsored noopener"><img id="qhImg" alt="Quantum Heart red light pendant"></a></div>
+    <div class="qh-body">
+      <span class="tag">Quantum Heart™ Red-Light Pendant</span>
+      <h3>Before you go, see the Quantum Heart™ offer</h3>
+      <p>650nm red-light pendant in premium aluminum with a USB-C battery. One pendant from $499, or save per pendant with the 3 and 5 pendant bundles. One-time purchase, no subscription.</p>
+      <a class="btn" href="https://0dea9ofjrlmoq1-e10sovfxj0e.hop.clickbank.net" target="_blank" rel="sponsored noopener">See Quantum Heart™ Offer ↗</a>
+      <button class="qh-no" id="qhNo">No thanks</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('qhPop'),shown=false;
+  var hero=document.querySelector('.hero-media img');
+  if(hero)document.getElementById('qhImg').src=hero.src;
+  function seen(){try{return sessionStorage.getItem('qhPop')}catch(e){return null}}
+  function open(){if(shown||seen())return;shown=true;pop.classList.add('show');try{sessionStorage.setItem('qhPop','1')}catch(e){}}
+  function close(){pop.classList.remove('show')}
+  document.getElementById('qhX').onclick=close;
+  document.getElementById('qhNo').onclick=close;
+  pop.addEventListener('click',function(e){if(e.target===pop)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  setTimeout(open,8000);
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<=0)open()});
+})();
+</script>
 </body>
 </html>
